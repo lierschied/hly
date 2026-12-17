@@ -12,7 +12,7 @@ class Testing extends Command
     {
         $user = new User();
         $user->name = 'larry';
-        $user->password = 'hans';
+        //$user->password = 'hans';
         $user->save();
 
         //   $userTable = new UserTable();

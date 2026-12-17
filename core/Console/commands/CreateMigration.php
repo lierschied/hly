@@ -2,10 +2,14 @@
 
 namespace Core\Console\commands;
 
+use Core\ClassMapper;
 use Core\Console\Command;
 use Core\Console\CommandInterface;
+use Core\Container\Container;
 use Core\Database\Migrations\Migrator;
 use Core\Env;
+use Core\Exceptions\ContainerException;
+use Core\Shared\Shared;
 use JetBrains\PhpStorm\NoReturn;
 use ReflectionException;
 
@@ -14,6 +18,7 @@ class CreateMigration extends Command
 {
     /**
      * @throws ReflectionException
+     * @throws ContainerException
      */
     #[NoReturn] public function run(): void
     {

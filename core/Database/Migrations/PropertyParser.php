@@ -14,9 +14,8 @@ class PropertyParser implements Iterator
     private array $properties;
 
     /**
-     * @throws ReflectionException
      */
-    public function __construct(private ReflectionClass $refClass)
+    public function __construct(private readonly ReflectionClass $refClass)
     {
         $this->position = 0;
         $props = $refClass->getProperties();

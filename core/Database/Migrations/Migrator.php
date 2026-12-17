@@ -3,7 +3,6 @@
 namespace Core\Database\Migrations;
 
 use Core\ClassMapper;
-use Core\Database\Attributes\Column;
 use Throwable;
 
 class Migrator
@@ -27,22 +26,35 @@ class Migrator
 
     public function generateSql(): string
     {
-        $dbs = new DBSchema();
+        //$dbs = new DBSchema();
         foreach ($this->models as $model) {
             try {
                 $model = new ModelParser($model);
-                $sql = sprintf(/** @lang text */ "CREATE TABLE `%s` (", $model->getName());
-                $r = $model->columnsFromReflectionProperty();
-                foreach ($r as $k => $v) {
-                    $sql .= sprintf(",\n\t`%s` %s", $k ,$v);
+                $columns = $model->getColumns();
+                foreach ($columns as $name => $refProperty) {
+                    $this->columns[] = sprintf("%s %s", $name, $refProperty->asCreate());
                 }
-                $sql .= PHP_EOL . ");";
-                var_dump($sql);
+
+               /* if ($model->hasPrimary()) {
+                    $primary = $model->getPrimary();
+                    print_r($primary);
+                    $this->columns[] = sprintf("PRIMARY KEY(`%s`)", $primary->name);
+                }*/
+
+                $this->sql = sprintf(/** @lang text */ "CREATE TABLE IF NOT EXISTS `%s` (\n%s\n);",
+                    $model->getName(),
+                    implode(",\n", $this->columns));
             } catch (Throwable $e) {
                 echo $e->getMessage();
             }
         }
-        return "";
+
+        return $this->sql;
+    }
+
+    private function createTableStmt(string $name): string
+    {
+        return "CREATE TABLE `{$name}`()";
     }
 
 

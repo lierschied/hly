@@ -28,7 +28,7 @@ class Collection implements Iterator
         ++$this->position;
     }
 
-    public function key(): mixed
+    public function key(): string|int|null
     {
         return key($this->items[$this->position]);
     }

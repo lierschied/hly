@@ -9,23 +9,26 @@ use Core\Database\DataType;
 class Column
 {
     public function __construct(
-        public DataType $type = DataType::VARCHAR,
-        public bool     $nullable = false,
-        public ?string  $default = null)
+        private readonly DataType $dataType = DataType::VARCHAR,
+        public bool               $nullable = false,
+        public ?string            $default = null,
+        public bool               $hidden = false,
+    )
     {
     }
 
-    public function getDataType(): string
+    public function getDataType(): DataType
     {
-        return $this->type->value;
+        return $this->dataType;
     }
 
     public function asCreate(): string
     {
-        $create = $this->type->value;
+        $create = $this->dataType->value;
         if ($this->default !== null) {
             $create .= " DEFAULT $this->default";
-        } elseif (!$this->nullable) {
+        }
+        if (!$this->nullable) {
             $create .= " NOT NULL";
         }
         return $create;

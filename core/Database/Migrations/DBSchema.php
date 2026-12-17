@@ -11,10 +11,15 @@ class DBSchema
     {
     }
 
-    public function getTableSchema(string $table): \Core\Database\Collection
+    public function getTableSchema(string $table): false|\Core\Database\Collection
     {
-        return $this->queryBuilder
-            ->executeSql("SHOW CREATE TABLE `$table`")
-            ->getResults();
+        try {
+            return
+                $this->queryBuilder
+                ->executeSql("SHOW CREATE TABLE `$table`")
+                ->getResults();
+        } catch (\PDOException $PDOException) {
+            return false;
+        }
     }
 }

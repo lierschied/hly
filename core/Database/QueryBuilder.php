@@ -9,7 +9,7 @@ class QueryBuilder
 {
     private PDO $dbc;
 
-    private array $fields = [];
+    private array $columns = [];
     private array $from = [];
     private array $where = [
         'columns' => [],
@@ -25,7 +25,7 @@ class QueryBuilder
 
     public function select(string ...$select): static
     {
-        $this->fields = $select;
+        $this->columns = array_merge($this->columns, $select);
         return $this;
     }
 
@@ -44,7 +44,7 @@ class QueryBuilder
 
     private function getFields(): string
     {
-        $fields = implode(', ', $this->fields);
+        $fields = implode(', ', $this->columns);
         return $fields ?: '*';
     }
 
